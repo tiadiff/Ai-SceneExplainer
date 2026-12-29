@@ -2,8 +2,28 @@
 
 A lightweight, cinematic browser extension (designed for Opera GX and Chromium browsers) that gives you immediate, spoiler-free explanations of movie and series scenes you are watching on streaming sites (such as StreamingCommunity and YouTube). It silently queries your personal Google Gemini account in the background—completely free, with zero API token costs.
 
-<img width="303" height="264" alt="{06B3925D-481F-4E4C-9E3F-964DF816EE8F}" src="https://github.com/user-attachments/assets/85834a94-6740-406a-aa6e-7d7f78c6ca42" />
+## Screen
 
+At [0:13 in this YouTube clip from *The Last of the Mohicans*](https://www.youtube.com/watch?v=Ii2fRyUBa5s&t=13s), a column of British soldiers crosses a clearing. Click the filmstrip icon on the right and keep the Gemini window open until the explanation appears.
+
+[![Open Scene Explainer, read the explanation and ask which war the film depicts](docs/screen/walkthrough.gif)](docs/screen/walkthrough.gif)
+
+Select the suggested question or choose **Ask something..**, type *Which war is this?* and press **Enter**. The answer appears in the same panel.
+
+| Open the widget | Read the explanation | Ask a follow-up |
+| :---: | :---: | :---: |
+| [![Filmstrip icon on the right edge of the YouTube page at 0:13](docs/screen/open.webp)](docs/screen/open.webp) | [![Scene Explainer describes the military column and suggests a question](docs/screen/explanation.webp)](docs/screen/explanation.webp) | [![Gemini answers “Which war is this?” in the same panel](docs/screen/follow-up.webp)](docs/screen/follow-up.webp) |
+
+Click a screenshot to see it at full resolution. The GIF shows the real panel with wait times shortened.
+
+Gemini uses the video title and playback time, not the video frames. Its explanation may cover more than the exact moment on screen.
+
+<details>
+<summary>Italian interface</summary>
+
+<img width="303" height="264" alt="Scene Explainer in Italian while a follow-up is loading" src="https://github.com/user-attachments/assets/85834a94-6740-406a-aa6e-7d7f78c6ca42" />
+
+</details>
 
 ## Features
 
