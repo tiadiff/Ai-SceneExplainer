@@ -1,6 +1,6 @@
-# Scene Explainer - Opera GX Extension
+# Scene Explainer: understand any movie or TV scene, with Google Gemini
 
-A lightweight, cinematic browser extension (designed for Opera GX and Chromium browsers) that gives you immediate, spoiler-free explanations of movie and series scenes you are watching on streaming sites (such as StreamingCommunity and YouTube). It silently queries your personal Google Gemini account in the background—completely free, with zero API token costs.
+A browser extension for Opera GX, Chrome and Edge. Open it on the film or the series you are watching to read what is going on in that scene, without spoilers, and ask your own questions. It works through your Google Gemini account, so there is no API key to create and no token to pay for.
 
 ## Screen
 
@@ -27,33 +27,51 @@ Gemini uses the video title and playback time, not the video frames. Its explana
 
 ## Features
 
-- **Cinematic Overlay:** An elegant, Netflix-inspired dark glassmorphism card directly integrated into the video player interface.
-- **Draggable & Dockable Widget:** Freely drag the widget vertically along the screen. Dragging towards the left or right half automatically docks and mirrors the widget flush against the corresponding viewport edge. Your preferred position and docked side are saved automatically in browser storage.
-- **Scene Backstory & Suggested Follow-up:** Every scene explanation concludes with an intelligent follow-up question suggested by Gemini. Clicking the suggested text prompts the AI to explain the backstory and events leading up to that exact moment without spoiling future scenes.
-- **Custom Scene Questions ("Ask something.."):** In addition to the AI-suggested follow-up, users can click "Ask something.." to open an input field and submit any custom question about the current scene, receiving immediate, spoiler-free answers from Gemini.
-- **Multilingual Settings:** Built-in language picker supporting **English**, **Italian**, **Spanish**, **French**, and **German**. All UI text and prompts sent to Gemini adapt dynamically to the chosen language.
-- **Real-Time Account Usage Limits:** Scrapes and displays your active Gemini account usage quotas (current percentage, weekly limit, and renewal timestamp) directly within the card.
-- **Intelligent Auto-Close Timer:** Displays an unobtrusive countdown (with instant cancel option) before auto-collapsing back to its compact icon state.
-- **Silent Scraping & Automation:** Automates queries through the `gemini.google.com` web interface using Gemini 3.8 Flash, bypassing background tab throttling while keeping physical interactions locked during generation.
-- **Statistics Dashboard:** Dedicated popup dashboard tracking total scenes explained and current account limits.
+- **Explains the scene at the minute you are watching,** and stops there: what happens later is not told.
+- **Suggests a question** about how the story got to that point. One click asks it.
+- **Answers yours.** *Ask something..* opens a field for any question about the scene.
+- **Speaks five languages:** English, Italian, Spanish, French and German.
+- **Stays out of the way.** A small icon on the edge of the page, on the left or on the right, at the height you like. The panel closes by itself after a few seconds, unless you stop the countdown.
+- **Shows your limits.** How much of the current and weekly allowance of Gemini you have used, and when it is renewed.
 
-## How to Install Locally
+## Install
 
-1. Download or clone this repository.
-2. Open Opera GX (or Google Chrome) and navigate to the extensions page (`opera://extensions` or `chrome://extensions`).
-3. Enable **Developer Mode** (toggle in top right corner).
-4. Click **Load unpacked**.
-5. Select the `SceneExplainer` folder.
-6. The extension is now active and ready to use!
+1. [Download the code as a ZIP](https://github.com/tiadiff/Ai-SceneExplainer/archive/refs/heads/master.zip) and extract it, or clone the repository.
+2. Open `opera://extensions`, `chrome://extensions` or `edge://extensions`.
+3. Turn on **Developer mode**.
+4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
+5. Sign in to [gemini.google.com](https://gemini.google.com) in the same browser.
 
-## Code Structure
+Then open a page with a video, such as YouTube, and click the filmstrip icon on its edge. The language is in the settings of the panel.
 
-- `manifest.json`: Manifest V3 configuration defining content scripts, permissions, and background service worker.
-- `content.js`: Main in-page script managing video detection, overlay injection, dragging mechanics, follow-up interactions, and localized prompt formatting.
-- `content.css`: Custom CSS styling for the glassmorphism overlay, responsive docking states (left/right), countdown timer, and typography.
-- `background.js`: Service worker orchestrating communication between video tabs and the automated Gemini session.
-- `gemini_scraper.js`: Automation script running in the Gemini session that selects the model, submits prompts, monitors output stream, and extracts account usage quotas.
-- `popup.html`, `popup.css`, `popup.js`: Extension popup displaying statistics and live usage limits.
+## Good to know
 
----
-*Built for an uninterrupted viewing experience.*
+- **A small Gemini window opens while the answer is written.** Leave it open until the text appears.
+- The questions count towards the limits of your Gemini account. The extension chooses the Flash model, which is the lightest.
+- It depends on the Gemini website. If Google changes the page, the extension may stop working until it is updated.
+- Gemini recognizes the film from the title of the page. A clear title gives a better answer, and an answer can still be wrong.
+
+## Privacy
+
+The title of the video, the playback time and your questions go to Gemini, through your account. There is no other server. Settings and statistics stay in the browser.
+
+## Code structure
+
+| File | What it does |
+| :--- | :--- |
+| `content.js`, `content.css` | Find the video, draw the icon and the panel, prepare the question in your language |
+| `background.js` | Opens the Gemini window and carries the messages between the two pages |
+| `gemini_scraper.js` | Chooses the model, sends the question, reads the answer and the limits |
+| `popup.html`, `popup.js`, `popup.css` | Statistics of the extension icon |
+| `manifest.json` | Manifest V3 configuration |
+
+## Contributing
+
+Bug reports and ideas are welcome in the [issues](https://github.com/tiadiff/Ai-SceneExplainer/issues). Tell which site and which browser you were using.
+
+## Related extensions
+
+- [VoxFlow](https://github.com/tiadiff/Text-To-Speech-Opera-GX-Extension) reads the selected text aloud.
+- [YouTube MP3 and MP4 downloader](https://github.com/tiadiff/YouTube-mp3-4-Downloader) adds two download buttons to YouTube.
+
+This project is not affiliated with Google or Opera.
