@@ -74,4 +74,6 @@ Bug reports and ideas are welcome in the [issues](https://github.com/tiadiff/Ai-
 - [VoxFlow](https://github.com/tiadiff/Text-To-Speech-Opera-GX-Extension) reads the selected text aloud.
 - [YouTube MP3 and MP4 downloader](https://github.com/tiadiff/YouTube-mp3-4-Downloader) adds two download buttons to YouTube.
 
-This project is not affiliated with Google or Opera.
+## License
+
+[MIT](LICENSE). This project is not affiliated with Google or Opera.
