@@ -36,7 +36,7 @@ Gemini uses the video title and playback time, not the video frames. Its explana
 
 ## Install
 
-1. [Download the code as a ZIP](https://github.com/tiadiff/Ai-SceneExplainer/archive/refs/heads/master.zip) and extract it, or clone the repository.
+1. Download the ZIP from the [latest release](https://github.com/tiadiff/Ai-SceneExplainer/releases/latest) and extract it to a folder that you will keep, or clone the repository. The browser reads the extension from that folder.
 2. Open `opera://extensions`, `chrome://extensions` or `edge://extensions`.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and choose the folder that contains `manifest.json`.
