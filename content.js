@@ -19,6 +19,7 @@
       closeCancelled: "Chiusura annullata",
       refreshingLimits: "Aggiornamento limiti...",
       errorExtension: "Errore. L'estensione non risponde. (F5)",
+      windowClosed: "La finestra di Gemini si è chiusa prima della risposta. Controlla di aver effettuato l'accesso a <b>gemini.google.com</b> e riprova.",
       promptYouTube: "su YouTube",
       promptStreaming: "in streaming",
       promptTemplate: (desc, title, time) => `Video: "${title}" (${desc}) al minuto ${time}. Senza spoiler, descrivi la scena in 1 sola frase. Inizia con "Probabilmente stai guardando la scena in cui...". Poi a capo scrivi esattamente: "[DOMANDA]: " seguito da una brevissima domanda per approfondire gli antecedenti. Solo testo puro, zero link o media.`,
@@ -45,6 +46,7 @@
       closeCancelled: "Auto-close cancelled",
       refreshingLimits: "Updating limits...",
       errorExtension: "Error. Extension not responding. (F5)",
+      windowClosed: "The Gemini window closed before the answer. Check that you are signed in to <b>gemini.google.com</b> and try again.",
       promptYouTube: "on YouTube",
       promptStreaming: "streaming",
       promptTemplate: (desc, title, time) => `Video: "${title}" (${desc}) at timestamp ${time}. Without spoilers, describe the scene in 1 single sentence. Start with "You are likely watching the scene where...". Then on a new line write exactly: "[DOMANDA]: " followed by a very brief question to explore the backstory. Plain text only, zero links or media.`,
@@ -71,6 +73,7 @@
       closeCancelled: "Cierre automático cancelado",
       refreshingLimits: "Actualizando límites...",
       errorExtension: "Error. La extensión no responde. (F5)",
+      windowClosed: "La ventana de Gemini se cerró antes de la respuesta. Comprueba que has iniciado sesión en <b>gemini.google.com</b> y vuelve a intentarlo.",
       promptYouTube: "en YouTube",
       promptStreaming: "en streaming",
       promptTemplate: (desc, title, time) => `Video: "${title}" (${desc}) en el minuto ${time}. Sin spoilers, describe la escena en 1 sola frase. Empieza con "Probablemente estás viendo la escena en la que...". Luego en nueva línea escribe exactamente: "[DOMANDA]: " seguido de una pregunta muy breve para profundizar los antecedentes. Solo texto plano, cero enlaces o medios.`,
@@ -97,9 +100,10 @@
       closeCancelled: "Fermeture automatique annulée",
       refreshingLimits: "Mise à jour des limites...",
       errorExtension: "Erreur. L'extension ne répond pas. (F5)",
+      windowClosed: "La fenêtre de Gemini s'est fermée avant la réponse. Vérifiez que vous êtes connecté à <b>gemini.google.com</b> et réessayez.",
       promptYouTube: "sur YouTube",
       promptStreaming: "en streaming",
-      promptTemplate: (desc, title, time) => `Vidéo : "${title}" (${desc}) à la minute ${time}. Sans spoiler, décrivez la scène en 1 seule phrase. Commencez par "Vous regardez probabilmente la scène où...". Puis à la ligne écrivez exactement : "[DOMANDA]: " suivi d'une très courte question pour approfondir les antécédents. Texte brut uniquement, zéro lien ou média.`,
+      promptTemplate: (desc, title, time) => `Vidéo : "${title}" (${desc}) à la minute ${time}. Sans spoiler, décrivez la scène en 1 seule phrase. Commencez par "Vous regardez probablement la scène où...". Puis à la ligne écrivez exactement : "[DOMANDA]: " suivi d'une très courte question pour approfondir les antécédents. Texte brut uniquement, zéro lien ou média.`,
       followupPromptTemplate: (desc, title, time, question) => `Vidéo : "${title}" (${desc}) à la minute ${time}. Question : "${question}". Sans spoiler sur la suite, expliquez les antécédents en 1 ou 2 phrases très courtes. Zéro préambule, uniquement les faits essentiels en texte brut.`,
       customPromptTemplate: (desc, title, time, question) => `Vidéo : "${title}" (${desc}) à la minute ${time}. Question : "${question}". Sans spoiler sur la suite, répondez en 1 ou 2 phrases très courtes. Zéro préambule, uniquement les faits essentiels en texte brut.`,
       followupDefault: "Comment en est-on arrivé là ?",
@@ -123,6 +127,7 @@
       closeCancelled: "Automatisches Schließen abgebrochen",
       refreshingLimits: "Limits werden aktualisiert...",
       errorExtension: "Fehler. Erweiterung antwortet nicht. (F5)",
+      windowClosed: "Das Gemini-Fenster wurde vor der Antwort geschlossen. Prüfe, ob du bei <b>gemini.google.com</b> angemeldet bist, und versuche es erneut.",
       promptYouTube: "auf YouTube",
       promptStreaming: "im Streaming",
       promptTemplate: (desc, title, time) => `Video: "${title}" (${desc}) bei Minute ${time}. Ohne Spoiler, beschreibe die Szene in nur 1 Satz. Beginne mit "Wahrscheinlich siehst du gerade die Szene, in der...". Dann in einer neuen Zeile schreibe genau: "[DOMANDA]: " gefolgt von einer sehr kurzen Frage zur Vorgeschichte. Nur reiner Text, null Links oder Medien.`,
@@ -636,17 +641,68 @@
       }
     }
 
+    if (request.action === "geminiWindowClosed") {
+      showWindowClosed();
+    }
+
     if (request.action === "updateUsageLimits" && request.limits) {
       renderUsageLimits(request.limits);
     }
   });
 
+  // La finestra di Gemini si è chiusa prima della risposta: il messaggio prende il posto dell'attesa
+  function showWindowClosed() {
+    const waitingEl = document.getElementById('se-qa-loading') || document.getElementById('se-content');
+    if (!waitingEl) return;
+    waitingEl.innerHTML = `<span style="color:#fa5252; font-size:11px;">${getI18n().windowClosed}</span>`;
+
+    // La domanda suggerita torna visibile, così basta un click per riprovare
+    const triggerBtn = document.getElementById('se-followup-trigger');
+    if (triggerBtn && triggerBtn.title === currentSuggestedQuestion) triggerBtn.style.display = '';
+
+    const settingsBtn = document.getElementById('se-settings-btn');
+    if (settingsBtn) settingsBtn.style.display = 'flex';
+  }
+
+  // Separa la domanda suggerita dalla spiegazione. Gemini la scrive su una riga a parte, dopo "[DOMANDA]:".
+  // Senza parentesi il segno vale solo in maiuscolo e con i due punti, perché "domanda" può essere anche
+  // una parola della spiegazione.
+  function splitQuestion(rawHtml) {
+    const doc = new DOMParser().parseFromString(rawHtml || "", 'text/html');
+    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const start = node.data.search(/\**(?:[[(]\s*(?:domanda|Domanda|DOMANDA)\s*[\])]|\bDOMANDA\b)/);
+      if (start < 0) continue;
+
+      // La riga arriva fino al prossimo a capo o alla fine del paragrafo
+      const block = node.parentElement.closest('p, li, div') || doc.body;
+      const lineBreak = Array.from(block.querySelectorAll('br'))
+        .find(br => node.compareDocumentPosition(br) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const line = doc.createRange();
+      line.setStart(node, start);
+      if (lineBreak) line.setEndBefore(lineBreak);
+      else line.setEndAfter(block.lastChild);
+
+      const mark = line.toString().match(/^\**(?:[[(]\s*domanda\s*[\])]|DOMANDA(?=[\s*]*:))[\s*:]*/i);
+      if (!mark) continue;
+
+      let question = line.toString().slice(mark[0].length);
+      line.deleteContents();
+      if (!question.trim() && block.nextElementSibling) {
+        question = block.nextElementSibling.textContent;
+        block.nextElementSibling.remove();
+      }
+      return { html: doc.body.innerHTML, question: question.replace(/\*/g, '').trim() };
+    }
+
+    return { html: rawHtml || "", question: "" };
+  }
+
   function cleanExplanationHtml(rawHtml) {
     if (!rawHtml) return "";
     let html = rawHtml;
-
-    // Rimuove tag [DOMANDA]: ... e varianti
-    html = html.replace(/(?:<p>)?(?:\[|\*\*|\*|\()?DOMANDA(?:\:|\s*\:|\*\*|\*|\]|\))?\s*:?\s*[^<\n\r]+(?:<\/p>)?/gi, '');
 
     try {
       const parser = new DOMParser();
@@ -758,7 +814,6 @@
       const stripped = (rawHtml || "")
         .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
         .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '')
-        .replace(/(?:<p>)?(?:\[|\*\*|\*|\()?DOMANDA(?:\:|\s*\:|\*\*|\*|\]|\))?\s*:?\s*[^<\n\r]+(?:<\/p>)?/gi, '')
         .replace(/<[^>]+>/g, ' ')
         .replace(/&nbsp;/gi, ' ')
         .replace(/&amp;/gi, '&')
@@ -780,30 +835,17 @@
     if (!contentEl) return;
 
     const pack = getI18n();
-    let text = rawHtml || "";
-    let suggestedQuestion = "";
-
-    // Cerca il tag [DOMANDA]: ... generato da Gemini
-    const questionRegex = /(?:\[|\*\*|\*|\()?DOMANDA(?:\:|\s*\:|\*\*|\*|\]|\))?\s*:?\s*([^<\n\r]+)/i;
-    const match = text.match(questionRegex);
-
-    if (match && match[1]) {
-      suggestedQuestion = match[1].replace(/<\/?[^>]+(>|$)/g, '').replace(/[\]\*\)]/g, '').trim();
-    }
-
-    text = cleanExplanationHtml(text);
-
-    if (!suggestedQuestion || suggestedQuestion.length < 4) {
-      suggestedQuestion = pack.followupDefault;
-    }
+    const { html, question } = splitQuestion(rawHtml);
+    const text = cleanExplanationHtml(html);
+    const suggestedQuestion = question.length < 4 ? pack.followupDefault : question;
 
     currentSuggestedQuestion = suggestedQuestion;
 
     contentEl.innerHTML = `
       <div class="se-main-explanation">${text}</div>
       <div class="se-followup-wrapper" id="se-followup-wrapper">
-        <div class="se-followup-trigger" id="se-followup-trigger" role="button" tabindex="0" title="${suggestedQuestion}">
-          <span class="se-followup-label">${suggestedQuestion}</span>
+        <div class="se-followup-trigger" id="se-followup-trigger" role="button" tabindex="0">
+          <span class="se-followup-label"></span>
         </div>
         <div id="se-qa-history" class="se-qa-history"></div>
         <div class="se-custom-ask-wrapper" id="se-custom-ask-wrapper">
@@ -829,6 +871,9 @@
 
     const triggerBtn = document.getElementById('se-followup-trigger');
     if (triggerBtn) {
+      // Come testo e non come HTML: la domanda può contenere virgolette
+      triggerBtn.title = suggestedQuestion;
+      triggerBtn.querySelector('.se-followup-label').textContent = suggestedQuestion;
       triggerBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         executeFollowupExplanation(currentSuggestedQuestion);
@@ -1000,7 +1045,7 @@
     if (!wrapper) return;
 
     const pack = getI18n();
-    let cleanText = cleanExplanationHtml(rawHtml || "");
+    const cleanText = cleanExplanationHtml(splitQuestion(rawHtml).html);
 
     // Rimuove il loader
     const loadingEl = document.getElementById('se-qa-loading');

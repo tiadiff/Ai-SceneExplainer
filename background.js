@@ -154,12 +154,17 @@ function openSilentUsageTab() {
       if (pendingUsageTabId === tab.id) {
         chrome.tabs.remove(tab.id).catch(() => {});
         pendingUsageTabId = null;
+        // Senza accesso a Gemini la pagina dei limiti non risponde: nessuno deve restare in attesa
+        broadcastLimits("Limits temporarily unavailable");
       }
     }, 7000);
   });
 }
 
 function broadcastLimits(limits) {
+  // La finestrella dell'icona non è una scheda: riceve solo i messaggi dell'estensione
+  chrome.runtime.sendMessage({ action: "updateUsageLimits", limits: limits }).catch(() => {});
+
   chrome.tabs.query({}, (tabs) => {
     tabs.forEach(t => {
       chrome.tabs.sendMessage(t.id, { action: "updateUsageLimits", limits: limits }).catch(() => {});
@@ -223,8 +228,14 @@ chrome.windows.onBoundsChanged.addListener((win) => {
 chrome.windows.onRemoved.addListener((windowId) => {
   if (windowId === pendingExplainerWindowId) {
     stopExplainerGuardian();
+    // Chiusa prima della risposta: il pannello smette di aspettare
+    if (movieTabId) {
+      chrome.tabs.sendMessage(movieTabId, { action: "geminiWindowClosed" }).catch(() => {});
+    }
     pendingExplainerWindowId = null;
     pendingExplainerTabId = null;
+    movieTabId = null;
+    currentPrompt = "";
     isFollowupRequest = false;
   }
 });

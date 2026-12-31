@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700&display=swap');
-
+/* Solo caratteri già presenti sul computer: aprire la finestrella non contatta nessun sito */
 body {
   width: 300px;
   background-color: #141414; /* Netflix Black */
   color: #ffffff;
-  font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -22,15 +21,17 @@ body {
 h2 {
   margin: 0;
   color: #E50914; /* Netflix Red */
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 42px;
-  letter-spacing: 2.5px;
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   text-shadow: 0 4px 20px rgba(229, 9, 20, 0.5);
 }
 
 .subtitle {
-  margin: -8px 0 25px 0;
+  margin: 4px 0 25px 0;
   font-size: 12px;
   color: #a3a3a3;
   font-weight: 700;
@@ -63,7 +64,7 @@ h2 {
 
 .stat-value {
   font-size: 72px;
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
   color: #ffffff;
   margin: 5px 0;
   line-height: 1;
