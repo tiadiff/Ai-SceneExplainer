@@ -2,7 +2,7 @@
   "icons": {"16": "project-icon-16.png", "32": "project-icon-32.png", "48": "project-icon-48.png", "128": "project-icon-128.png"},
   "manifest_version": 3,
   "name": "Scene Explainer GX",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "Instantly explains movie scenes you are watching on streaming sites using Google Gemini.",
   "permissions": ["storage", "activeTab", "tabs"],
   "host_permissions": [
@@ -16,7 +16,7 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://*.streamingcommunityz.photos/*", "*://*/*"],
+      "matches": ["*://*/*"],
       "exclude_matches": ["*://gemini.google.com/*"],
       "all_frames": true,
       "css": ["content.css"],

@@ -324,7 +324,7 @@
   let lastKnownVideoTime = 0;
   let videoDetectedInIframe = false;
 
-  // 1. SE SIAMO IN UN IFRAME (dove spesso si nasconde il player video, es. StreamingCommunity)
+  // 1. SE SIAMO IN UN IFRAME (dove spesso si nasconde il player video)
   if (!isMainFrame) {
     // Controlliamo ogni secondo se c'è un video presente o in riproduzione
     setInterval(() => {
@@ -376,24 +376,19 @@
   }
 
   function hasActiveVideo() {
-    // 1. StreamingCommunity o domini di streaming noti
-    if (window.location.hostname.includes('streamingcommunity')) {
-      return true;
-    }
-
-    // 2. YouTube (se siamo nella pagina di un video o c'è un elemento video)
+    // 1. YouTube (se siamo nella pagina di un video o c'è un elemento video)
     if (window.location.hostname.includes('youtube.com')) {
       if (window.location.pathname.includes('/watch') || document.querySelector('video')) {
         return true;
       }
     }
 
-    // 3. Qualsiasi sito con un elemento <video>
+    // 2. Qualsiasi sito con un elemento <video>
     if (document.querySelector('video')) {
       return true;
     }
 
-    // 4. Abbiamo ricevuto conferma di un video dall'iframe
+    // 3. Abbiamo ricevuto conferma di un video dall'iframe
     if (videoDetectedInIframe || lastKnownVideoTime > 0) {
       return true;
     }
@@ -1172,7 +1167,6 @@
 
     const isYouTube = window.location.hostname.includes('youtube.com');
     title = title.replace(/- YouTube$/i, '')
-      .replace(/StreamingCommunity/gi, '')
       .replace(/Guarda/gi, '')
       .replace(/HD/g, '')
       .trim();
